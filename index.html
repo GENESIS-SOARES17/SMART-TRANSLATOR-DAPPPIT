@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚡ SmartTranslatorApp</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon">⚡</span>
+            <h1>SmartTranslatorApp</h1>
+          </div>
+          <div class="header-actions">
+            <button id="toggleVisibility" class="btn btn-secondary">
+              <span class="btn-icon">👁️</span>
+              <span id="toggleText">Ocultar</span>
+            </button>
+            <button id="clearAll" class="btn btn-danger">
+              <span class="btn-icon">🗑️</span>
+              Limpar tudo
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Monitoring Status -->
+      <div class="monitoring-bar">
+        <div class="monitoring-status">
+          <span id="statusDot" class="status-dot inactive"></span>
+          <span id="statusText">Monitoramento inativo</span>
+        </div>
+        <button id="toggleMonitoring" class="btn btn-primary">
+          <span class="btn-icon">▶️</span>
+          <span id="monitoringBtnText">Ativar monitoramento</span>
+        </button>
+      </div>
+
+      <!-- Main Content -->
+      <main id="mainContainer" class="main-container">
+        <div class="cards-grid">
+          <!-- Card 1: Tradução Automática -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">🌐</div>
+              <h2>Tradução automática</h2>
+            </div>
+            <div class="card-body">
+              <textarea 
+                id="translationOutput" 
+                class="textarea" 
+                readonly 
+                placeholder="O texto traduzido aparecerá aqui automaticamente quando você copiar algo..."
+              ></textarea>
+              <div id="translationStatus" class="status-message"></div>
+            </div>
+          </div>
+
+          <!-- Card 2: Resposta Inteligente -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">🤖</div>
+              <h2>Resposta inteligente</h2>
+            </div>
+            <div class="card-body">
+              <textarea 
+                id="aiResponseOutput" 
+                class="textarea" 
+                readonly 
+                placeholder="A resposta gerada pela IA aparecerá aqui após a tradução..."
+              ></textarea>
+              <div id="aiStatus" class="status-message"></div>
+            </div>
+          </div>
+
+          <!-- Card 3: Resposta Manual -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">✍️</div>
+              <h2>Sua resposta (manual)</h2>
+            </div>
+            <div class="card-body">
+              <textarea 
+                id="manualInput" 
+                class="textarea" 
+                placeholder="Digite sua resposta em português aqui..."
+              ></textarea>
+              <button id="copyWithCorrection" class="btn btn-success btn-full">
+                <span class="btn-icon">📋</span>
+                Copiar com correção (português → inglês)
+              </button>
+              <div id="copyStatus" class="status-message"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <p>
+            <strong>APIs utilizadas:</strong> 
+            <span class="api-badge">DeepL API</span> para tradução • 
+            <span class="api-badge">OpenRouter (Llama 3.3 70B)</span> para respostas inteligentes
+          </p>
+          <p class="footer-note">
+            💡 Dica: Ative o monitoramento e copie qualquer texto para tradução automática!
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
